@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التجارة الإلكترونية - رانيا رضا محمد حمدان أبو جميل</title>
+    <style>
+        :root {
+            --bg-main: #f2f7f6;
+            --bg-alt: #e8f1f5;
+            --card-bg: #ffffff;
+            --soft-box: #f6fbfa;
+            --text-main: #182a32;
+            --text-muted: #4b6570;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --secondary: #1e40af;
+            --header-grad: linear-gradient(135deg, #d8f0ec 0%, #dce8fa 55%, #e6f4f1 100%);
+            --header-text: #103734;
+            --border-soft: #cde2de;
+            --shadow-soft: 0 8px 24px rgba(15, 118, 110, 0.08);
+        }
+
+        body.alt-theme {
+            --bg-main: #faf4f5;
+            --bg-alt: #fdf7ec;
+            --card-bg: #ffffff;
+            --soft-box: #fdf8f9;
+            --text-main: #2d1b22;
+            --text-muted: #6e4f5b;
+            --primary: #7f1d3a;
+            --primary-dark: #5c1228;
+            --secondary: #b45309;
+            --header-grad: linear-gradient(135deg, #f5dce3 0%, #fae7c8 55%, #f8e4ea 100%);
+            --header-text: #4a1022;
+            --border-soft: #edd0d8;
+            --shadow-soft: 0 8px 24px rgba(127, 29, 58, 0.09);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.85;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        header {
+            background: var(--header-grad);
+            color: var(--header-text);
+            text-align: center;
+            padding: 36px 20px 30px;
+            border-bottom: 2px solid var(--border-soft);
+        }
+
+        header h1 { margin: 0 0 8px; font-size: 28px; color: var(--primary-dark); }
+
+        header .subtitle {
+            margin: 0 auto 20px;
+            max-width: 660px;
+            font-size: 15.5px;
+            color: var(--text-muted);
+        }
+
+        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+        button {
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 118, 110, 0.16); }
+        .btn-welcome { background-color: var(--primary); color: #ffffff; }
+        .btn-welcome:hover { background-color: var(--primary-dark); }
+        .btn-theme { background-color: var(--secondary); color: #ffffff; }
+        .btn-theme:hover { opacity: 0.92; }
+        .btn-toggle { background-color: #ffffff; color: var(--primary-dark); border: 1px solid var(--border-soft); }
+
+        #welcomeBox {
+            display: none;
+            max-width: 680px;
+            margin: 18px auto 0;
+            padding: 14px 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-soft);
+            border-right: 5px solid var(--primary);
+            border-radius: 14px;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 10px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: var(--soft-box);
+            border: 1px solid var(--border-soft);
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover { background-color: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .container { max-width: 920px; margin: 25px auto; padding: 0 16px; }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 21px;
+            color: var(--primary-dark);
+            padding-right: 12px;
+            border-right: 4px solid var(--primary);
+        }
+
+        p { margin: 0 0 14px; font-size: 15px; text-align: justify; }
+
+        .student-grid {
+            background-color: var(--soft-box);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .student-item { padding-bottom: 10px; border-bottom: 1px dashed var(--border-soft); font-size: 15px; }
+        .student-item:last-child { padding-bottom: 0; border-bottom: none; }
+        .student-item span { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 2px; }
+        .student-item strong { color: var(--primary-dark); }
+
+        .section-img {
+            width: 100%;
+            max-height: 270px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--border-soft);
+            margin: 14px 0 6px;
+            display: block;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-item {
+            background-color: var(--soft-box);
+            border-right: 4px solid var(--secondary);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+
+        .code-box {
+            background-color: #132229;
+            color: #d8f3ee;
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-family: Consolas, monospace;
+            font-size: 13.5px;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+        th, td { padding: 13px 15px; border: 1px solid var(--border-soft); text-align: right; }
+        th { background-color: var(--primary); color: #ffffff; }
+        tr:nth-child(even) { background-color: var(--soft-box); }
+
+        .ref-list { display: grid; gap: 10px; margin-top: 12px; }
+
+        .ref-link {
+            display: block;
+            text-decoration: none;
+            background-color: var(--soft-box);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--primary-dark);
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .ref-link:hover { background-color: var(--bg-alt); transform: translateX(-4px); }
+
+        footer {
+            text-align: center;
+            padding: 24px 15px;
+            margin-top: 25px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 22px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>التجارة الإلكترونية</h1>
+        <p class="subtitle">منظومة التسوق والخدمات الرقمية عبر الإنترنت — معهد الدلتا العالي للحاسبات ونظم المعلومات</p>
+        <div class="btn-group">
+            <button type="button" class="btn-welcome" onclick="showWelcome()">رسالة ترحيب</button>
+            <button type="button" class="btn-theme" onclick="switchTheme()">تغيير الألوان</button>
+            <button type="button" class="btn-toggle" onclick="toggleRefs()">إظهار / إخفاء المراجع</button>
+        </div>
+        <div id="welcomeBox"></div>
+    </header>
+
+    <nav>
+        <a href="#student-info">بيانات الطالبة</a>
+        <a href="#intro">المقدمة</a>
+        <a href="#definition">التعريف</a>
+        <a href="#features">المميزات</a>
+        <a href="#importance">الأهمية</a>
+        <a href="#uses">الاستخدامات والمثال</a>
+        <a href="#types-table">الأنواع</a>
+        <a href="#challenges">التحديات</a>
+        <a href="#conclusion">الخاتمة</a>
+        <a href="#refs-sec">المراجع</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="card" id="student-info">
+            <h2>بيانات الطالبة</h2>
+            <div class="student-grid">
+                <div class="student-item"><span>الاسم</span><strong>رانيا رضا محمد حمدان أبو جميل</strong></div>
+                <div class="student-item"><span>الرقم الجامعي</span><strong>2500121</strong></div>
+                <div class="student-item"><span>المؤسسة والمقرر</span><strong>معهد الدلتا العالي للحاسبات ونظم المعلومات — تطبيقات الإنترنت والمنصات الإلكترونية</strong></div>
+                <div class="student-item"><span>عنوان البحث</span><strong>التجارة الإلكترونية</strong></div>
+                <div class="student-item"><span>تحت إشراف</span><strong>د. مها زغلول</strong></div>
+            </div>
+        </section>
+
+        <section class="card" id="intro">
+            <h2>1. المقدمة</h2>
+            <p>غيّر التحول الرقمي شكل التبادل التجاري والخدمي، إذ بات بإمكان المستهلكين والمنشآت إتمام مختلف المعاملات والخدمات عن بُعد عبر مواقع الويب وتطبيقات الهاتف الذكي بمرونة وسرعة عالية.</p>
+            <img class="section-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80" alt="التسوق والدفع الإلكتروني">
+        </section>
+
+        <section class="card" id="definition">
+            <h2>2. التعريف</h2>
+            <p>تُعرّف التجارة الإلكترونية بأنها تنفيذ عمليات <strong>البيع أو الشراء أو طلب الخدمات والمنتجات الرقمية</strong> عبر الشبكات الإلكترونية والمنصات المتصلة بالإنترنت، مع إتاحة خيارات متعددة لإتمام السداد والتسليم.</p>
+        </section>
+
+        <section class="card" id="features">
+            <h2>3. المميزات</h2>
+            <p>تتمتع التجارة الإلكترونية بعدة مزايا تجعلها خياراً عملياً للعملاء ومقدمي الخدمات:</p>
+            <div class="feature-item"><strong>1. إتاحة الخدمة على مدار الساعة:</strong> إمكانية إجراء الطلبات والاطلاع على المنتجات في أي وقت ومن أي موقع جغرافي.</div>
+            <div class="feature-item"><strong>2. سهولة المقارنة والبحث:</strong> توفير أوصاف واضحة للخيارات والأسعار وآراء المستخدمين لتيسير الاختيار.</div>
+            <div class="feature-item"><strong>3. كفاءة إدارة الطلبات:</strong> تنظيم سجل المشتريات وتحديث حالة الطلبات وتقليل بعض الأعباء التشغيلية.</div>
+        </section>
+
+        <section class="card" id="importance">
+            <h2>4. أهميتها</h2>
+            <p>تبرز أهمية التجارة الإلكترونية في دعم انتشار المشروعات الصغيرة والمتوسطة، وتوسيع قاعدة العملاء، وتعزيز التكامل بين واجهات الويب وقواعد البيانات وخدمات الشحن والدفع الإلكتروني.</p>
+        </section>
+
+        <section class="card" id="uses">
+            <h2>5. استخداماتها ومثال عليها</h2>
+            <p>تشمل استخداماتها المتاجر الإلكترونية، وتطبيقات توصيل الوجبات والاحتياجات اليومية، وحجز الخدمات والمنتجات الرقمية. ومثال ذلك شراء حقيبة أو سماعة أونلاين: يختار المستخدم المنتج، ويضيفه إلى السلة، ويؤكد الطلب، ثم يتابع خطوات الشحن حتى الاستلام.</p>
+            <img class="section-img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80" alt="شحن وتوصيل الطلبات">
+        </section>
+
+        <section class="card" id="types-table">
+            <h2>6. أنواع التجارة الإلكترونية</h2>
+            <table>
+                <thead>
+                    <tr><th>النوع</th><th>الاختصار</th><th>مثال توضيحي</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>من شركة إلى مستهلك</strong></td><td>B2C</td><td>شراء ملابس أو أدوات من متجر إلكتروني مباشر.</td></tr>
+                    <tr><td><strong>من شركة إلى شركة</strong></td><td>B2B</td><td>توريد بضائع أو خدمات بين مؤسسات عبر منصة رقمية.</td></tr>
+                    <tr><td><strong>من مستهلك إلى مستهلك</strong></td><td>C2C</td><td>عرض وبيع منتجات شخصية بين الأفراد عبر الإنترنت.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" id="challenges">
+            <h2>7. التحديات وضوابط الأمان</h2>
+            <div class="feature-item"><strong>أمن المعلومات والثقة:</strong> الالتزام باستخدام روابط موثوقة وحماية البيانات الشخصية والمالية من محاولات التصيد أو الاحتيال.</div>
+            <div class="feature-item"><strong>جودة الخدمة والاسترجاع:</strong> وضوح شروط التوصيل والاستبدال والاسترجاع يعزز ثقة المستخدم في المنصة.</div>
+            <div class="code-box">const studentGreeting = "أهلاً بكِ يا دكتورة مها زغلول — بحث التجارة الإلكترونية (رانيا رضا)";
+document.getElementById("welcomeBox").textContent = studentGreeting;</div>
+        </section>
+
+        <section class="card" id="conclusion">
+            <h2>8. الخاتمة</h2>
+            <p>ختاماً، تمثل التجارة الإلكترونية وسيلة حديثة فعالة لتيسير الوصول إلى السلع والخدمات وتطوير الأعمال، ويظل الجمع بين سهولة الاستخدام وحماية البيانات والشفافية أساس نجاح أي منصة تجارية رقمية.</p>
+        </section>
+
+        <section class="card" id="refs-sec">
+            <h2>9. المراجع</h2>
+            <p>المصادر والمراجع المرتبطة بموضوع التجارة الإلكترونية:</p>
+            <div class="ref-list">
+                <a class="ref-link" href="https://www.oecd.org/en/publications/the-2025-oecd-definition-of-e-commerce-and-guidelines-for-interpretation_2254f1de-en.html" target="_blank">منظمة التعاون الاقتصادي والتنمية (OECD) — تعريف التجارة الإلكترونية</a>
+                <a class="ref-link" href="https://sdgpulse.unctad.org/glossary/e-commerce" target="_blank">مؤتمر الأمم المتحدة للتجارة والتنمية (UNCTAD) — E-commerce</a>
+                <a class="ref-link" href="https://www.wto.org/English/tratop_e/ecom_e/ecom_e.htm" target="_blank">منظمة التجارة العالمية (WTO) — Electronic Commerce</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        إعداد الطالبة: رانيا رضا محمد حمدان أبو جميل | الرقم الجامعي: 2500121 | إشراف: د. مها زغلول | Final Task
+    </footer>
+
+    <script>
+        function showWelcome() {
+            const box = document.getElementById("welcomeBox");
+            box.style.display = "block";
+            box.textContent = "أهلاً بكِ يا دكتورة مها زغلول ومرحباً بكم في صفحة بحث التجارة الإلكترونية — إعداد الطالبة رانيا رضا";
+            alert("أهلاً بكِ في صفحة بحث التجارة الإلكترونية التفاعلية!");
+        }
+
+        function switchTheme() {
+            document.body.classList.toggle("alt-theme");
+        }
+
+        function toggleRefs() {
+            const sec = document.getElementById("refs-sec");
+            sec.style.display = sec.style.display === "none" ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>
